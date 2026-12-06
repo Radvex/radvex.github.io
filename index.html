@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070a10">\n<meta name="application-name" content="RADVEX">\n<meta property="og:title" content="RADVEX — Solana Intelligence Terminal">\n<meta property="og:description" content="Early token discovery, momentum analytics and risk monitoring for Solana.">\n<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23070a10%22/%3E%3Cpath d=%22M13 48V16h23c10 0 16 5 16 14 0 7-4 12-11 14l12 4H39L25 35h12c4 0 6-2 6-5s-2-5-6-5H24v23z%22 fill=%22%2358a6ff%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#070a10">
+<meta name="application-name" content="RADVEX">
+<meta property="og:title" content="RADVEX — Solana Intelligence Terminal">
+<meta property="og:description" content="Early token discovery, momentum analytics and risk monitoring for Solana.">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <meta name="description" content="RADVEX — early Solana token discovery, momentum analytics and risk monitoring.">
 <title>RADVEX — Solana Intelligence Terminal</title>
 <style>
@@ -307,7 +311,8 @@ $('allcaps').addEventListener('click',()=>{ $('minMc').value=50000;$('maxMc').va
 $('wide').addEventListener('click',()=>{ $('minMc').value=10000;$('maxMc').value=20000000;applyRange() });
 function applyRange(){const min=Number($('minMc').value),max=Number($('maxMc').value);if(!Number.isFinite(min)||!Number.isFinite(max)||min<0||max<=min){$('status').textContent='Invalid MC range: maximum must be greater than minimum';return}$('rangeLabel').textContent=fmt(min)+' – '+fmt(max);$('early').classList.toggle('active',min===10000&&max===150000);$('allcaps').classList.toggle('active',min===50000&&max===500000);$('wide').classList.toggle('active',min===10000&&max===20000000);if(latestRows.length)render(latestRows.map(x=>x.p))}
 $('minMc').addEventListener('change',applyRange);$('maxMc').addEventListener('change',applyRange);
-$('export').addEventListener('click',()=>{if(!latestRows.length)return;const csv=['Name,Symbol,Address,MC,Potential,Risk',...latestRows.map(x=>[x.t.name,x.t.symbol,x.t.address,x.mc,x.sc.pot,x.sc.risk].map(v=>'\"'+String(v??'').replace(/\"/g,'\"\"')+'\"').join(','))].join('\\n');const a=document.createElement('a'),u=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.href=u;a.download='radvex-radar.csv';a.click();URL.revokeObjectURL(u)});
+$('export').addEventListener('click',()=>{if(!latestRows.length)return;const csv=['Name,Symbol,Address,MC,Potential,Risk',...latestRows.map(x=>[x.t.name,x.t.symbol,x.t.address,x.mc,x.sc.pot,x.sc.risk].map(v=>'\"'+String(v??'').replace(/\"/g,'\"\"')+'\"').join(','))].join('\
+');const a=document.createElement('a'),u=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.href=u;a.download='radvex-radar.csv';a.click();URL.revokeObjectURL(u)});
 $('clear').addEventListener('click',()=>{$('rows').innerHTML='<tr><td colspan="10" class="empty">No results loaded. Press Scan latest tokens to search.</td></tr>';$('status').textContent='Ready';latestRows=[]});
 $('notify').addEventListener('click',async()=>{if(!('Notification' in window)){$('alertStatus').textContent='Browser notifications are not supported here. Keep RADVEX open to see in-page alerts.';return}const permission=await Notification.requestPermission();$('notify').textContent=permission==='granted'?'Browser alerts enabled':permission==='denied'?'Browser alerts blocked':'Enable browser alerts';$('alertStatus').textContent=permission==='granted'?'Browser alerts enabled. You will be notified about all newly detected matches.':permission==='denied'?'Notifications are blocked in browser settings. In-page alerts will still work.':'Browser notification permission was not granted.'});
 function startAutoScan(){if(autoTimer)return;scan();autoTimer=setInterval(scan,15000)}
