@@ -19,7 +19,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 async function getJson(url){const r=await fetch(url);if(!r.ok)throw Error('DEX Screener returned HTTP '+r.status);return r.json()}
 function render(pairs){
  const seen=new Set(),rows=[];
- for(const p of pairs){if(!p||p.chainId!=='solana')continue;const t=p.baseToken||{},address=t.address||'';const mc=p.marketCap??p.fdv??null;if(!address||seen.has(address)||mc==null||mc<100000||mc>500000)continue;seen.add(address);rows.push({p,t,mc})}
+ for(const p of pairs){if(!p||p.chainId!=='solana')continue;const t=p.baseToken||{},address=t.address||'';const mc=(Number(p.marketCap)>0?Number(p.marketCap):(Number(p.fdv)>0?Number(p.fdv):null));if(!address||seen.has(address)||mc==null||mc<100000||mc>500000)continue;seen.add(address);rows.push({p,t,mc})}
  rows.sort((a,b)=>(b.p.volume?.h1??0)-(a.p.volume?.h1??0));
  const term=$('query').value.trim().toLowerCase();
  const filtered=rows.filter(x=>!term||(x.t.name||'').toLowerCase().includes(term)||(x.t.symbol||'').toLowerCase().includes(term));
@@ -32,12 +32,17 @@ async function scan(){
   const feeds=await Promise.allSettled([getJson('https://api.dexscreener.com/token-profiles/latest/v1'),getJson('https://api.dexscreener.com/token-boosts/latest/v1'),getJson('https://api.dexscreener.com/community-takeovers/latest/v1')]);
   const candidates=new Map();let feedErrors=0;
   for(const f of feeds){if(f.status!=='fulfilled'){feedErrors++;continue}for(const item of (Array.isArray(f.value)?f.value:[])){if(item.chainId==='solana'&&item.tokenAddress)candidates.set(item.tokenAddress,item)}}
-  const addresses=[...candidates.keys()].slice(0,30);
-  if(!addresses.length)throw Error(feedErrors===3?'All discovery feeds failed. Check connection and retry.':'No Solana tokens in the latest discovery feeds right now.');
-  $('status').textContent='Loading '+addresses.length+' token markets…';
-  const pairs=await getJson('https://api.dexscreener.com/tokens/v1/solana/'+addresses.map(encodeURIComponent).join(','));
-  const count=render(Array.isArray(pairs)?pairs:[]);
-  $('status').textContent='Scanned '+addresses.length+' tokens · '+count+' matches'+(feedErrors?' · some feeds unavailable':'')+' · '+new Date().toLocaleTimeString();
+  const addresses=[...candidates.keys()].slice(0,120);
+  if(!addresses.length)throw Error(feedErrors===3?'All discovery feeds failed. Check connection and retry.':'The discovery feeds returned no Solana token addresses. Try again in a minute.');
+  $('status').textContent='Loading markets for '+addresses.length+' tokens…';
+  const chunks=[];
+  for(let i=0;i<addresses.length;i+=30)chunks.push(addresses.slice(i,i+30));
+  const results=await Promise.allSettled(chunks.map(batch=>getJson('https://api.dexscreener.com/tokens/v1/solana/'+batch.map(encodeURIComponent).join(','))));
+  const pairs=results.filter(x=>x.status==='fulfilled').flatMap(x=>Array.isArray(x.value)?x.value:[]);
+  const pairErrors=results.filter(x=>x.status==='rejected').length;
+  if(!pairs.length)throw Error('Got '+addresses.length+' token addresses but DEX Screener returned no market pairs. Try again later.');
+  const count=render(pairs);
+  $('status').textContent='Scanned '+addresses.length+' tokens / '+pairs.length+' pairs · '+count+' matches'+(feedErrors||pairErrors?' · some feeds unavailable':'')+' · '+new Date().toLocaleTimeString();
  }catch(e){$('status').textContent='Scan failed';$('rows').innerHTML='<tr><td colspan="7" class="empty">'+esc(e.message)+'</td></tr>'}
  finally{$('scan').disabled=false}
 }
