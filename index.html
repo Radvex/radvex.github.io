@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d12">
 <meta name="description" content="FLOWKIT — early Solana token discovery, momentum analytics and risk monitoring.">
-<title>FLOWKIT — Solana Intelligence</title>
+<title>FLOWKIT — Solana Market Research</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800;900&display=swap');
 :root{color-scheme:dark;--bg:#080d12;--sidebar:#0a1118;--surface:#0e171f;--surface2:#111d27;--surface3:#15232d;--line:#1e303b;--line2:#263b46;--text:#eaf3f1;--muted:#82969a;--dim:#53686d;--lime:#c5f36b;--mint:#69e0b0;--amber:#f2c879;--red:#f17d88;--blue:#8ebbd5;--mono:'DM Mono',ui-monospace,monospace;--sans:'Manrope',Inter,system-ui,sans-serif}
@@ -27,6 +27,91 @@
 .coin-chart-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 10px}.coin-timeframes{display:flex;gap:5px;flex-wrap:wrap}.coin-tf{border:1px solid #293d45;background:#101b23;color:#9eb0ad;border-radius:6px;padding:7px 12px;font:10px var(--mono);cursor:pointer}.coin-tf:hover,.coin-tf.active{border-color:var(--lime);color:var(--lime);background:#1a2a20}.coin-chart-status{font:10px var(--mono);color:var(--muted)}.coin-chart-host{height:470px;width:100%;position:relative;overflow:hidden;border:1px solid #233943;border-radius:10px;background:#080d12}.coin-chart-host #coinChart{width:100%;height:100%}.coin-chart-empty{position:absolute;inset:0;display:grid;place-items:center;padding:25px;text-align:center;color:#8da19f;font-size:12px;pointer-events:none;background:linear-gradient(180deg,#080d1288,#080d12cc)}.coin-chart-empty[hidden]{display:none}.coin-chart-label{margin-bottom:11px}@media(max-width:700px){.coin-chart-host{height:390px}.coin-tf{padding:7px 9px}}
 @media(max-width:1050px){.sidebar{width:205px}.main{margin-left:205px}.content{padding:27px 22px}.topbar{padding:0 22px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.sidebar{position:relative;width:auto;height:auto;padding:13px 14px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 5px 12px}.sidebar nav,.sidebottom{display:none}.main{margin:0}.topbar{height:48px;padding:0 15px}.content{padding:23px 13px 40px}.hero{display:block}.hero-meta{text-align:left;margin-top:16px}.hero h1{font-size:36px}.stats{gap:8px}.stat{padding:13px;min-height:90px}.stat strong{font-size:18px}.panel{padding:13px}.sectionhead{align-items:flex-start}.topright .networkpill{display:none}.controls input{min-width:100px}.foot{font-size:8px}}
+
+/* FLOWKIT visual refinement — restrained, editorial terminal */
+:root{--bg:#0d1113;--sidebar:#101618;--surface:#141b1e;--surface2:#192225;--surface3:#202b2e;--line:#263235;--line2:#354346;--text:#e7ece8;--muted:#9aa8a3;--dim:#71817b;--lime:#a8c58a;--mint:#83b99c;--amber:#d8b77c;--red:#d98d8d;--blue:#9ab7c2;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--sans:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+body{background:var(--bg);letter-spacing:0}
+.sidebar{background:#101618;border-color:#263235;padding:24px 16px}
+.brandmark{border-radius:7px;background:#a8c58a;color:#152019;box-shadow:none}
+.brandname{letter-spacing:.11em;font-size:15px}
+.brand small{letter-spacing:.11em}
+.navlabel{letter-spacing:.12em;color:#71817b}
+.navlink{border-radius:6px;font-weight:600;color:#a0ada7}
+.navlink:hover{background:#1a2426}
+.navlink.selected{background:#202b26;border-color:#3a4b3d;color:#c0d7a8}
+.navlink.selected .ico{color:#c0d7a8}
+.sidecard{border-radius:7px;background:#141c1f}
+.topbar{background:#101719;border-color:#263235;backdrop-filter:none}
+.content{padding-top:32px}
+.eyebrow{color:#a8c58a;letter-spacing:.13em}
+.eyebrow:before{background:#a8c58a;width:15px}
+.hero{margin-bottom:22px}
+.hero h1{font-size:clamp(30px,3.4vw,42px);font-weight:750;letter-spacing:-.055em}
+.hero h1 span{color:#b4c99b}
+.hero p{font-size:13px;max-width:570px;color:#a0ada7}
+.hero-meta strong{font-size:15px;color:#c1d0b1}
+.hero-meta span{letter-spacing:.07em}
+.stats{gap:10px;margin:22px 0 30px}
+.stat{background:#141b1e;border:1px solid #293638;border-radius:7px;padding:14px 15px;min-height:96px}
+.stat:after{display:none}
+.stat small{letter-spacing:.09em;color:#91a099}
+.stat strong{font-size:19px;letter-spacing:-.035em;margin-top:8px}
+.stat .statnote{color:#84928c}
+.sectionhead{margin-bottom:11px}
+.sectionicon{width:27px;height:27px;border-radius:6px;background:#1a2420;border-color:#394a3b;color:#b5c99c}
+.sectiontitle h2{font-size:15px;font-weight:700;letter-spacing:-.02em}
+.sectiontitle p{color:#96a49e}
+.panel{background:#12191c;border:1px solid #293638;border-radius:8px;padding:17px;margin:14px 0 20px;box-shadow:none}
+.paneltop{border-color:#293638}
+.paneltop strong{font-size:12px}
+.paneltop .muted{color:#94a19b}
+.controls{gap:7px}
+.controls input{background:#0e1517;border-color:#344245;border-radius:5px;font:11px var(--mono)}
+.controls input:focus{border-color:#8ea982;box-shadow:0 0 0 2px #a8c58a12}
+.btn{border-color:#a8c58a;border-radius:5px;background:#a8c58a;color:#172017;box-shadow:none;font-weight:700}
+.btn:hover{transform:none;filter:brightness(1.05)}
+.btn.secondary{background:#1a2427;color:#c0cbc5;border-color:#3a484a}
+.pill,.livepill,.networkpill{border-radius:5px;background:#141d20;border-color:#334144;color:#a2afa9;letter-spacing:.04em}
+.active{border-color:#a8c58a!important;color:#c4d6b1!important;background:#202b24!important}
+.tablewrap{border-color:#2a383a;border-radius:6px;background:#0f1618}
+table{border-collapse:separate;border-spacing:0}
+th{background:#182124;color:#8f9e98;letter-spacing:.08em;font-weight:500}
+th,td{padding:11px 12px;border-bottom:1px solid #253235}
+td{color:#d2dbd5}
+tbody tr:hover{background:#a8c58a08}
+.coin-open{font-weight:700}
+.coin-open:after{color:#a8c58a}
+.ticker,.subcell{color:#8a9992}
+.score{font-size:11px}
+.risk-pill{border-radius:4px;background:#34352d}
+.high{background:#3a292a;color:#e4a0a0}
+.low{background:#23352b;color:#a2c6a9}
+.fomo-link{background:#a8c58a;color:#182017!important;border-radius:4px}
+.empty{color:#91a099}
+.note{color:#899790}
+.alertnote{background:#17201d;border-color:#35483a;border-radius:5px;color:#b6c7b4}
+.breakouthead h2{font-weight:700}
+.foot{border-color:#293638;color:#819088}
+.coin-modal{background:#050909d9;backdrop-filter:blur(5px)}
+.coin-dialog{background:#11191c;border-color:#354346;border-radius:10px;box-shadow:0 20px 65px #0009}
+.coin-dialog-head{border-color:#293638}
+.coin-dialog-title{font-size:16px}
+.coin-close{border-radius:5px;background:#1a2427;border-color:#3a484a}
+.coin-close:hover{border-color:#a8c58a;color:#c4d6b1}
+.coin-metric{background:#172023;border-color:#2b393b;border-radius:6px}
+.coin-metric small{color:#95a39c}
+.coin-chart-host{border-color:#2c393b;border-radius:6px;background:#0c1214}
+.coin-trade-panel{background:#151e20;border-color:#354346;border-radius:7px}
+.coin-trade-heading span{letter-spacing:.09em}
+.trade-link{border-radius:5px;background:#1b2628;border-color:#3a494b}
+.trade-link:hover{border-color:#a8c58a;color:#c4d6b1;transform:none}
+.trade-link span{color:#b5c99c}
+.trade-fomo{background:#202b24;border-color:#52644d;color:#d0dfc0}
+.coin-tf{border-radius:4px;background:#182225;border-color:#354346}
+.coin-tf:hover,.coin-tf.active{border-color:#a8c58a;color:#c4d6b1;background:#202b24}
+.coin-chart-empty{background:#0c1214bb;color:#a0ada7}
+@media(max-width:720px){.hero h1{font-size:34px}.stat{border-radius:6px}.panel{padding:12px}.topbar{background:#101719}}
+
 </style>
 </head>
 <body>
@@ -45,21 +130,21 @@
  <div class="sidebottom"><div class="sidecard"><b>Independent research only</b><p>FLOWKIT surfaces market signals. Always verify a token before making a decision. No trades are executed here.</p></div><div class="sidefoot">BUILD 0.8.0 · SOLANA MAINNET</div></div>
 </aside>
 <main class="main">
- <header class="topbar"><div class="crumb">Workspace <span style="color:#53686d">/</span> <b>Intelligence dashboard</b></div><div class="topright"><span class="livepill"><i class="dot"></i> RADAR ACTIVE</span><span class="networkpill">◉ SOLANA</span></div></header>
+ <header class="topbar"><div class="crumb">FLOWKIT <span style="color:#71817b">/</span> <b>Market overview</b></div><div class="topright"><span class="livepill"><i class="dot"></i> SCANNER RUNNING</span><span class="networkpill">◉ SOLANA</span></div></header>
  <div class="content" id="overview">
-  <section class="hero"><div><div class="eyebrow">MARKET INTELLIGENCE TERMINAL</div><h1>Find the signal.<br><span>Before the crowd.</span></h1><p>Early-stage Solana discovery, momentum tracking and independent risk checks — in one focused workspace. Research first. Execute manually.</p></div><div class="hero-meta"><strong>FLOWKIT / 08</strong><span>EARLY ACCESS · RADAR SUITE</span></div></section>
+  <section class="hero"><div><div class="eyebrow">SOLANA MARKET RESEARCH</div><h1>Find early tokens.<br><span>Follow the data.</span></h1><p>A practical workspace for tracking new Solana pairs, watching momentum and checking the basics before you trade.</p></div><div class="hero-meta"><strong>FLOWKIT / RESEARCH</strong><span>EARLY ACCESS</span></div></section>
   <section class="stats">
    <div class="stat"><small>ACTIVE MARKET CAP RANGE</small><strong id="rangeLabel">$10k – $150k</strong><div class="statnote">Early-stage discovery filter</div></div>
-   <div class="stat"><small>PLANNED POSITION SIZE</small><strong>$10 — $20</strong><div class="statnote">Your reference sizing · not a recommendation</div></div>
-   <div class="stat"><small>EXECUTION MODE</small><strong>Manual only</strong><div class="statnote">No wallet connection or auto-trading</div></div>
+   <div class="stat"><small>NETWORK</small><strong>Solana</strong><div class="statnote">Mainnet token pairs</div></div>
+   <div class="stat"><small>TRADING</small><strong>Manual</strong><div class="statnote">No wallet connection or auto-trading</div></div>
    <div class="stat"><small>DISCOVERY REFRESH</small><strong>15 sec</strong><div class="statnote">While this dashboard remains open</div></div>
   </section>
   <section id="earlyRadar">
-   <div class="sectionhead"><div class="sectiontitle"><div class="sectionicon">⌁</div><div><h2>Early Radar</h2><p>New and emerging Solana token pairs</p></div></div><span class="pill" id="status">Not scanned yet</span></div>
+   <div class="sectionhead"><div class="sectiontitle"><div class="sectionicon">⌁</div><div><h2>Early Radar</h2><p>New and emerging Solana token pairs</p></div></div><span class="pill" id="status">Waiting for first scan</span></div>
    <div class="panel">
-    <div class="paneltop"><div><strong>Discovery controls</strong><div class="muted">DEX Screener + GeckoTerminal discovery feeds · Solana only</div></div><span class="pill" id="autoStatus">AUTO-SCAN · 15S</span></div>
+    <div class="paneltop"><div><strong>Filters & search</strong><div class="muted">Data from DEX Screener and GeckoTerminal · Solana</div></div><span class="pill" id="autoStatus">REFRESH · 15 SEC</span></div>
     <div class="controls"><input id="minMc" type="number" min="0" max="1000000000" step="1000" value="10000" aria-label="Minimum market cap" placeholder="MIN MC"><input id="maxMc" type="number" min="1" max="1000000000" step="1000" value="150000" aria-label="Maximum market cap" placeholder="MAX MC"><input id="query" aria-label="Optional token filter" placeholder="Search name / ticker / address"><button class="btn" id="scan">↻ &nbsp; Scan now</button><button class="btn secondary" id="clear">Clear</button><button class="btn secondary" id="export">Export CSV ↓</button></div>
-    <div class="controls"><button class="btn secondary" id="early">Early · $10k–$150k</button><button class="btn secondary" id="allcaps">Core · $50k–$500k</button><button class="btn secondary" id="wide">Wide · $10k–$20M</button><button class="btn secondary" id="notify">Enable alerts</button><span class="pill" id="found">No scan yet</span></div>
+    <div class="controls"><button class="btn secondary" id="early">Early · $10k–$150k</button><button class="btn secondary" id="allcaps">Core · $50k–$500k</button><button class="btn secondary" id="wide">Wide · $10k–$20M</button><button class="btn secondary" id="notify">Enable alerts</button><span class="pill" id="found">0 tokens found</span></div>
     <div class="alertnote" id="alertStatus" aria-live="polite">◉ Alerts show newly detected tokens that pass your market-cap filter. Enable browser notifications for desktop alerts.</div>
     <div class="tablewrap"><table><thead><tr><th>Asset / token</th><th>Market cap / FDV</th><th>Liquidity</th><th>Volume 1h</th><th>5m activity</th><th>1h buys / sells</th><th>Potential</th><th>Market risk</th><th>Pair age</th><th>Explore</th></tr></thead><tbody id="rows"><tr><td colspan="10" class="empty">FLOWKIT is preparing the radar. Discovery runs automatically every 15 seconds while this page stays open.</td></tr></tbody></table></div>
     <p class="note">Discovery combines DEX Screener profile/boost feeds with GeckoTerminal new and trending pools; it does not cover every Solana token. FDV is used as a market-cap proxy when market cap is unavailable. Paid boosts are promotion, not proof of quality. Missing metrics are unknown, never safe. Scores use visible market data only. Holder concentration, creator wallets, mint/freeze authority, liquidity locks and honeypot behavior are not verified here — open RugCheck and Solscan. This is a research tool, not financial advice.</p>
@@ -71,12 +156,12 @@
    <div class="tablewrap"><table style="min-width:900px"><thead><tr><th>Asset / token</th><th>MC now</th><th>6h range</th><th>MC change</th><th>Volume signal</th><th>Liquidity change</th><th>Breakout score</th><th>Signal</th><th>Explore</th></tr></thead><tbody id="breakoutRows"><tr><td colspan="9" class="empty">Waiting for enough market history. First eligible results can appear after 6 hours.</td></tr></tbody></table></div>
    <p class="note">Breakout score is an experimental monitoring heuristic, not a probability or price prediction. It looks for relatively tight consolidation, improving volume/buy pressure and stable liquidity. Coverage is limited to tokens surfaced by current discovery feeds. Browser-local history is not shared across devices and is lost if site data is cleared.</p>
   </section>
-  <footer class="foot"><span>FLOWKIT INTELLIGENCE · INTERFACE 0.8</span><span>NO WALLET CONNECTION · NO AUTO-EXECUTION · VERIFY EVERY CONTRACT</span></footer>
+  <footer class="foot"><span>FLOWKIT · SOLANA RESEARCH</span><span>MANUAL TRADING ONLY · CHECK CONTRACTS BEFORE BUYING</span></footer>
  </div>
 </main>
 </div>
 
-<div class="coin-modal" id="coinModal" role="dialog" aria-modal="true" aria-labelledby="coinModalName"><div class="coin-dialog"><div class="coin-dialog-head"><div class="coin-dialog-title" id="coinModalName">Token chart<small id="coinModalAddress">Solana token</small></div><div class="coin-dialog-actions"><a class="btn secondary" id="coinDexLink" href="#" target="_blank" rel="noopener">Open DEX ↗</a><button class="coin-close" id="coinModalClose" aria-label="Close chart">×</button></div></div><div class="coin-trade-panel"><div class="coin-trade-heading"><span>TRADE THIS TOKEN</span><small>Choose where to open it · manual purchase only</small></div><div class="coin-trade-links"><a class="trade-link trade-fomo" id="coinBuyFomo" href="#" target="_blank" rel="noopener">FOMO <span>↗</span></a><a class="trade-link" id="coinBuyPump" href="#" target="_blank" rel="noopener">Pump.fun <span>↗</span></a><a class="trade-link" id="coinBuyJupiter" href="#" target="_blank" rel="noopener">Jupiter <span>↗</span></a><a class="trade-link" id="coinBuyRaydium" href="#" target="_blank" rel="noopener">Raydium <span>↗</span></a></div><p class="coin-trade-note">Pump.fun link works for tokens launched there. Always confirm the contract address, liquidity, slippage and token warnings on the trading platform before buying.</p></div><div class="coin-metrics"><div class="coin-metric"><small>MARKET CAP / FDV</small><b id="coinMetricMc">—</b></div><div class="coin-metric"><small>LIQUIDITY</small><b id="coinMetricLiq">—</b></div><div class="coin-metric"><small>24H VOLUME</small><b id="coinMetricVol">—</b></div><div class="coin-metric"><small>24H CHANGE</small><b id="coinMetricChange">—</b></div></div><div class="coin-chart-wrap"><div class="coin-chart-tools"><div class="coin-timeframes"><button class="coin-tf active" data-tf="1m">1m</button><button class="coin-tf" data-tf="5m">5m</button><button class="coin-tf" data-tf="15m">15m</button><button class="coin-tf" data-tf="1h">1h</button><button class="coin-tf" data-tf="4h">4h</button></div><span class="coin-chart-status" id="coinChartStatus">Waiting for market data…</span></div><div class="coin-chart-host"><div id="coinChart"></div><div class="coin-chart-empty" id="coinChartEmpty">Loading live candlestick data…</div></div></div><div class="coin-dialog-foot"><span>Chart and market metrics are provided by DEX Screener and may update with a short delay.</span><span><a id="coinFomoLink" href="#" target="_blank" rel="noopener">FOMO ↗</a><a id="coinRugLink" href="#" target="_blank" rel="noopener">RugCheck ↗</a><a id="coinSolscanLink" href="#" target="_blank" rel="noopener">Solscan ↗</a></span></div></div></div>
+<div class="coin-modal" id="coinModal" role="dialog" aria-modal="true" aria-labelledby="coinModalName"><div class="coin-dialog"><div class="coin-dialog-head"><div class="coin-dialog-title" id="coinModalName">Token chart<small id="coinModalAddress">Solana token</small></div><div class="coin-dialog-actions"><a class="btn secondary" id="coinDexLink" href="#" target="_blank" rel="noopener">Open DEX ↗</a><button class="coin-close" id="coinModalClose" aria-label="Close chart">×</button></div></div><div class="coin-trade-panel"><div class="coin-trade-heading"><span>OPEN TOKEN IN</span><small>Choose a trading platform · no trades are placed here</small></div><div class="coin-trade-links"><a class="trade-link trade-fomo" id="coinBuyFomo" href="#" target="_blank" rel="noopener">FOMO <span>↗</span></a><a class="trade-link" id="coinBuyPump" href="#" target="_blank" rel="noopener">Pump.fun <span>↗</span></a><a class="trade-link" id="coinBuyJupiter" href="#" target="_blank" rel="noopener">Jupiter <span>↗</span></a><a class="trade-link" id="coinBuyRaydium" href="#" target="_blank" rel="noopener">Raydium <span>↗</span></a></div><p class="coin-trade-note">Pump.fun link works for tokens launched there. Always confirm the contract address, liquidity, slippage and token warnings on the trading platform before buying.</p></div><div class="coin-metrics"><div class="coin-metric"><small>MARKET CAP / FDV</small><b id="coinMetricMc">—</b></div><div class="coin-metric"><small>LIQUIDITY</small><b id="coinMetricLiq">—</b></div><div class="coin-metric"><small>24H VOLUME</small><b id="coinMetricVol">—</b></div><div class="coin-metric"><small>24H CHANGE</small><b id="coinMetricChange">—</b></div></div><div class="coin-chart-wrap"><div class="coin-chart-tools"><div class="coin-timeframes"><button class="coin-tf active" data-tf="1m">1m</button><button class="coin-tf" data-tf="5m">5m</button><button class="coin-tf" data-tf="15m">15m</button><button class="coin-tf" data-tf="1h">1h</button><button class="coin-tf" data-tf="4h">4h</button></div><span class="coin-chart-status" id="coinChartStatus">Waiting for market data…</span></div><div class="coin-chart-host"><div id="coinChart"></div><div class="coin-chart-empty" id="coinChartEmpty">Loading live candlestick data…</div></div></div><div class="coin-dialog-foot"><span>Chart and market metrics are provided by DEX Screener and may update with a short delay.</span><span><a id="coinFomoLink" href="#" target="_blank" rel="noopener">FOMO ↗</a><a id="coinRugLink" href="#" target="_blank" rel="noopener">RugCheck ↗</a><a id="coinSolscanLink" href="#" target="_blank" rel="noopener">Solscan ↗</a></span></div></div></div>
 <script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
 <script>
 const $=id=>document.getElementById(id);
