@@ -42,8 +42,9 @@ function render(pairs){
 
 const HISTORY_KEY='flowkit_breakout_history_v1';
 const HISTORY_INTERVAL=5*60*1000;
-let breakoutHistory={};
+let breakoutHistory={},notifiedBreakouts=new Set();
 try{breakoutHistory=JSON.parse(localStorage.getItem(HISTORY_KEY)||'{}')||{}}catch(e){breakoutHistory={}}
+try{notifiedBreakouts=new Set(JSON.parse(localStorage.getItem('flowkit_breakout_alerted_v1')||'[]'))}catch(e){notifiedBreakouts=new Set()}
 function saveBreakoutHistory(){try{localStorage.setItem(HISTORY_KEY,JSON.stringify(breakoutHistory))}catch(e){$('breakoutStatus').textContent='Browser storage full — history could not be saved'}}
 function recordBreakoutSnapshots(pairs){
  const now=Date.now(),best=new Map();
@@ -63,7 +64,7 @@ function breakoutMetrics(item,now){
 function renderBreakout(){
  const now=Date.now(),items=[];let warming=0,tracked=0;
  for(const [address,item] of Object.entries(breakoutHistory)){tracked++;const m=breakoutMetrics(item,now);if(!m)continue;items.push({address,item,m});if(m.score>=65)warming++}
- items.sort((a,b)=>b.m.score-a.m.score);$('breakoutStatus').textContent=tracked+' tracked · '+items.length+' with 6h history · '+warming+' warming';
+ items.sort((a,b)=>b.m.score-a.m.score);const fresh=items.filter(x=>x.m.score>=65&&!notifiedBreakouts.has(x.address));for(const x of fresh)notifiedBreakouts.add(x.address);if(fresh.length){try{localStorage.setItem('flowkit_breakout_alerted_v1',JSON.stringify([...notifiedBreakouts].slice(-1500)))}catch(e){}const names=fresh.slice(0,5).map(x=>x.item.symbol||x.item.name).join(', ');$('alertStatus').textContent='🚨 BREAKOUT RADAR: '+fresh.length+' new warming signal'+(fresh.length===1?'':'s')+' — '+names;if('Notification' in window&&Notification.permission==='granted')new Notification('FLOWKIT: breakout watch',{body:names+(fresh.length>5?' and '+(fresh.length-5)+' more':'')+' · Review the Breakout Radar.'})}$('breakoutStatus').textContent=tracked+' tracked · '+items.length+' with 6h history · '+warming+' warming';
  $('breakoutRows').innerHTML=items.length?items.filter(x=>x.m.score>=40).slice(0,40).map(x=>{const m=x.m,a=encodeURIComponent(x.address),signal=m.score>=65?'WARMING UP':m.score>=50?'WATCH':'WEAK SIGNAL',cl=m.score>=65?'good':m.score>=50?'mid':'bad';return '<tr><td><b>'+esc(x.item.name)+'</b><div class="ticker">'+esc(x.item.symbol)+'</div><div class="subcell">'+esc(x.address.slice(0,5)+'…'+x.address.slice(-5))+'</div></td><td>'+fmt(m.mc)+'</td><td>'+m.range.toFixed(1)+'%<div class="subcell">'+m.samples+' snapshots</div></td><td class="'+(Math.abs(m.change)<=15?'good':'mid')+'">'+(m.change>=0?'+':'')+m.change.toFixed(1)+'%</td><td>'+(m.volRatio?m.volRatio.toFixed(2)+'×':'—')+'<div class="subcell">1h volume vs baseline</div></td><td class="'+(m.liqChange>=-12?'good':'bad')+'">'+(m.liqChange>=0?'+':'')+m.liqChange.toFixed(1)+'%</td><td><b class="'+cl+'">'+m.score+'/100</b></td><td><span class="risk-pill">'+signal+'</span><div class="subcell">Buy/sell '+m.buyRatio.toFixed(2)+'×</div></td><td><a class="fomo-link" target="_blank" rel="noopener" href="https://fomo.family/x/solana/'+a+'">FOMO ↗</a><a target="_blank" rel="noopener" href="https://dexscreener.com/solana/'+encodeURIComponent(x.item.pairAddress||'')+'">DEX</a> · <a target="_blank" rel="noopener" href="https://rugcheck.xyz/tokens/'+a+'">RugCheck</a></td></tr>'}).join(''):'<tr><td colspan="9" class="empty">No 6-hour consolidation candidates yet. Keep FLOWKIT open; the first eligible results need at least 6 hours of collected history.</td></tr>';
 }
 
