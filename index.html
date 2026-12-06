@@ -55,7 +55,7 @@ function recordBreakoutSnapshots(pairs){
 }
 function median(values){const a=values.filter(v=>Number.isFinite(v)&&v>0).sort((x,y)=>x-y);if(!a.length)return 0;const m=Math.floor(a.length/2);return a.length%2?a[m]:(a[m-1]+a[m])/2}
 function breakoutMetrics(item,now){
- const samples=(item.samples||[]).filter(s=>s.t>=now-6*60*60*1000).sort((a,b)=>a.t-b.t);if(samples.length<8||samples[samples.length-1].t-samples[0].t<6*60*60*1000)return null;
+ const samples=(item.samples||[]).filter(s=>s.t>=now-6*60*60*1000-HISTORY_INTERVAL).sort((a,b)=>a.t-b.t);if(samples.length<8||samples[samples.length-1].t-samples[0].t<6*60*60*1000)return null;
  const first=samples[0],last=samples[samples.length-1],mcs=samples.map(s=>s.mc),avg=mcs.reduce((a,b)=>a+b,0)/mcs.length,range=(Math.max(...mcs)-Math.min(...mcs))/Math.max(avg,1)*100,change=(last.mc-first.mc)/Math.max(first.mc,1)*100,liqChange=(last.liq-first.liq)/Math.max(first.liq,1)*100,baseVol=median(samples.slice(0,-2).map(s=>s.vol)),volRatio=baseVol?last.vol/baseVol:0,buyRatio=last.buys/Math.max(1,last.sells);
  let score=0;score+=range<=12?25:range<=20?18:range<=30?9:0;score+=Math.abs(change)<=8?15:Math.abs(change)<=15?9:0;score+=volRatio>=1.5?20:volRatio>=1.2?15:volRatio>=1?7:0;score+=buyRatio>=1.5?20:buyRatio>=1.2?15:buyRatio>=1?8:0;score+=liqChange>=-5?20:liqChange>=-12?14:liqChange>=-20?6:0;
  return {mc:last.mc,range,change,liqChange,volRatio,buyRatio,score:Math.min(100,score),samples:samples.length,ageHours:(last.t-first.t)/3600000};
