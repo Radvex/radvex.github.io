@@ -7,10 +7,10 @@
 <header class="top"><div class="brand">FLOWKIT<span>.</span> / COIN FINDER</div><div class="pill">SOLANA RADAR · MANUAL MODE</div></header>
 <h1>Find the signal.<br><span style="color:var(--green)">Skip the obvious traps.</span></h1><p class="sub">A discovery dashboard for early Solana tokens. It surfaces market activity and links to independent risk checks — it does not predict winners or execute trades.</p>
 <section class="stats"><div class="stat"><small>MARKET CAP FILTER</small><strong>$100k – $500k</strong></div><div class="stat"><small>TRADE SIZE PLAN</small><strong>$10 – $20</strong></div><div class="stat"><small>EXECUTION</small><strong>Manual only</strong></div></section>
-<section class="panel"><div class="top"><div><strong>Token radar</strong><div class="muted" style="font-size:12px">Latest DEX Screener profiles + boosts · Solana only</div></div><div class="pill" id="status">Not scanned yet</div></div>
+<section class="panel"><div class="top"><div><strong>Token radar</strong><div class="muted" style="font-size:12px">DEX Screener + GeckoTerminal new/trending pools · Solana only</div></div><div class="pill" id="status">Not scanned yet</div></div>
 <div class="controls"><input id="query" aria-label="Optional token filter" placeholder="Optional name / ticker filter"><button class="btn" id="scan">Scan latest tokens</button><button class="btn secondary" id="clear">Clear results</button></div>
 <div class="tablewrap"><table><thead><tr><th>Token</th><th>Market cap / FDV</th><th>Liquidity</th><th>Volume 1h</th><th>Buys / sells 1h</th><th>Risk check</th><th>Links</th></tr></thead><tbody id="rows"><tr><td colspan="7" class="empty">Press “Scan latest tokens” to discover recently profiled and boosted Solana tokens in the selected market-cap range.</td></tr></tbody></table></div>
-<p class="note">Discovery uses DEX Screener's latest profile and boost feeds, not every new token on Solana. FDV is used as a market-cap proxy when market cap is unavailable. Paid boosts are promotion, not proof of quality. Missing metrics are unknown, never safe. This prototype does not verify holder concentration, creator wallets, mint/freeze authority or liquidity locks.</p></section>
+<p class="note">Discovery combines DEX Screener profile/boost feeds with GeckoTerminal new and trending pools; it still does not cover every Solana token. FDV is used as a market-cap proxy when market cap is unavailable. Paid boosts are promotion, not proof of quality. Missing metrics are unknown, never safe. This prototype does not verify holder concentration, creator wallets, mint/freeze authority or liquidity locks.</p></section>
 <div class="foot"><span>FLOWKIT Coin Finder · prototype v0.2</span><span>Never connect a wallet or enter a seed phrase here.</span></div></main>
 <script>
 const $=id=>document.getElementById(id);
@@ -29,9 +29,20 @@ function render(pairs){
 async function scan(){
  $('status').textContent='Loading discovery feeds…';$('scan').disabled=true;
  try{
-  const feeds=await Promise.allSettled([getJson('https://api.dexscreener.com/token-profiles/latest/v1'),getJson('https://api.dexscreener.com/token-boosts/latest/v1'),getJson('https://api.dexscreener.com/community-takeovers/latest/v1')]);
+  const feeds=await Promise.allSettled([
+   getJson('https://api.dexscreener.com/token-profiles/latest/v1'),
+   getJson('https://api.dexscreener.com/token-boosts/latest/v1'),
+   getJson('https://api.dexscreener.com/community-takeovers/latest/v1'),
+   getJson('https://api.geckoterminal.com/api/v2/networks/solana/new_pools?include=base_token&page=1'),
+   getJson('https://api.geckoterminal.com/api/v2/networks/solana/trending_pools?include=base_token&page=1')
+  ]);
   const candidates=new Map();let feedErrors=0;
-  for(const f of feeds){if(f.status!=='fulfilled'){feedErrors++;continue}for(const item of (Array.isArray(f.value)?f.value:[])){if(item.chainId==='solana'&&item.tokenAddress)candidates.set(item.tokenAddress,item)}}
+  for(let i=0;i<3;i++){const f=feeds[i];if(f.status!=='fulfilled'){feedErrors++;continue}for(const item of (Array.isArray(f.value)?f.value:[])){if(item.chainId==='solana'&&item.tokenAddress)candidates.set(item.tokenAddress,item)}}
+  for(let i=3;i<feeds.length;i++){const f=feeds[i];if(f.status!=='fulfilled'){feedErrors++;continue}
+   const payload=f.value||{}, included=payload.included||[];
+   const tokenMap=new Map(included.filter(x=>x.type==='token').map(x=>[x.id,x.attributes||{}]));
+   for(const pool of (payload.data||[])){const rel=pool.relationships?.base_token?.data,id=rel?.id,token=tokenMap.get(id)||{},address=token.address||(id?.startsWith('solana_')?id.slice(7):'');if(address)candidates.set(address,{chainId:'solana',tokenAddress:address,name:token.name,symbol:token.symbol,source:'GeckoTerminal'})}
+  }
   const addresses=[...candidates.keys()].slice(0,120);
   if(!addresses.length)throw Error(feedErrors===3?'All discovery feeds failed. Check connection and retry.':'The discovery feeds returned no Solana token addresses. Try again in a minute.');
   $('status').textContent='Loading markets for '+addresses.length+' tokens…';
